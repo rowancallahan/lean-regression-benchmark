@@ -3,7 +3,7 @@ import Tidy.Core
 /-!
 # dplyr syntax
 
-`df %>% verb(...)` looks up the columns of `df`, binds the ones you mention as variables, and
+`df |> verb(...)` (or `%>%`) looks up the columns of `df`, binds the ones you mention as variables, and
 calls the matching function from `Tidy.Core`. Unknown columns are compile errors.
 
 As in dplyr, a column hides a local variable with the same name.
@@ -36,6 +36,11 @@ syntax &"pivot_wider" "(" &"names_from" " = " ident ", " &"values_from" " = " id
   &"names" " = " tidy_cols ")" : tidy_verb
 
 syntax:1 (name := tidyPipe) term:1 ppLine " %>% " tidy_verb : term
+
+/-- Lean's own pipe works too. `x |> f` with an ordinary function `f` keeps its usual meaning. -/
+syntax:min (name := tidyLeanPipe) term:min ppLine " |> " tidy_verb : term
+macro_rules (kind := tidyLeanPipe)
+  | `($df:term |> $v:tidy_verb) => `($df %>% $v)
 
 /-- `tribble { id : Nat, name : String; 1, "a"; 2, "b" }` -/
 syntax (name := tribbleLit) "tribble " "{" (ident " : " term),+ (";" term,+)* "}" : term

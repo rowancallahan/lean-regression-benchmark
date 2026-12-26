@@ -14,7 +14,7 @@ Then open `Examples.lean` in VS Code and put the cursor on an `#eval`.
 |---|---|
 | `Tidy/Core.lean` | The data frame type and the verbs, as ordinary functions |
 | `Tidy/Theorems.lean` | What is proved about the verbs |
-| `Tidy/DSL.lean` | The `%>%` syntax (metaprogramming; only translates to `Core`) |
+| `Tidy/DSL.lean` | The `\|>` verb syntax (metaprogramming; only translates to `Core`) |
 | `Examples.lean` | Every verb in use, with checks that run at build time |
 
 ## Semantics
@@ -30,9 +30,11 @@ A schema is a list of column names and types, and it is part of the data frame's
 | `rename(new = old)` | rename a column |
 | `arrange(a, desc(b))` | stable sort |
 | `pull(a)` | the column as a `List` |
-| `group_by(g) %>% summarise(m = mean x, k = n())` | one row per group |
+| `group_by(g) \|> summarise(m = mean x, k = n())` | one row per group |
 | `pivot_longer(c(a, b), names_to = "k", values_to = "v")` | stack same-typed columns |
 | `pivot_wider(names_from = k, values_from = v, names = c(a, b))` | `Except String (DataFrame _)` |
+
+Chain verbs with `|>` or `%>%`; they mean the same. `|>` still pipes into ordinary functions.
 
 Functions are applied Lean-style inside a verb: `mean x`, not `mean(x)`.
 
