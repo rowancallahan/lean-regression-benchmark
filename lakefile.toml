@@ -1,0 +1,9 @@
+name = "tidy"
+version = "0.1.0"
+defaultTargets = ["Tidy", "Examples"]
+
+[[lean_lib]]
+name = "Tidy"
+
+[[lean_lib]]
+name = "Examples"
